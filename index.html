@@ -243,6 +243,22 @@ footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#
  .snow,.sleigh,.christmas-lights i{animation:none!important}
 }
 
+
+/* PÁGINA EXCLUSIVA DE PLANOS */
+.plans-page{display:none;min-height:calc(100vh - 75px);padding:28px 0 70px}
+body.plans-open .plans-page{display:block}
+body.plans-open main > :not(#plansPage){display:none!important}
+body.plans-open footer{display:none}
+body.plans-open .wa{display:none}
+.plans-back-wrap{padding:0 0 10px}
+.plans-back{background:linear-gradient(115deg,#17462e,#8d1717);border:1px solid #e8bd58;color:#fff2cf}
+.plans-page #planos{padding-top:28px}
+.plans-page .trial{scroll-margin-top:25px}
+@media(max-width:750px){
+ .plans-page{padding-top:18px}
+ .plans-back-wrap{padding-bottom:4px}
+}
+
 </style>
 </head>
 
@@ -271,13 +287,12 @@ footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#
  <div class="hero-content">
   <nav class="hero-menu" aria-label="Menu principal">
    <a href="#catalogo">CATÁLOGO</a>
-   <a href="#planos">PLANOS</a>
-   <a href="#teste">TESTE GRÁTIS</a>
+   <a href="#planos" data-open-plans>PLANOS</a>
+   <a href="#teste" data-open-plans data-target="teste">TESTE GRÁTIS</a>
   </nav>
   <div class="tag">ENTRETENIMENTO PREMIUM</div>
   <h1><span class="white">ULTRA</span><br><span class="red">PLAY</span></h1>
   <p>Seu entretenimento em um só lugar! Filmes, séries, canais ao vivo, esportes e muito mais para aproveitar.</p>
-  <a href="#planos" class="btn">DESCUBRA NOSSOS PLANOS →</a>
  </div>
 </section>
 
@@ -315,7 +330,11 @@ footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#
  </div>
 </section>
 
-<section class="section container" id="planos">
+<section id="plansPage" class="plans-page" aria-label="Página de planos">
+ <div class="plans-back-wrap container">
+  <button class="btn plans-back" id="backHome" type="button">← VOLTAR PARA INÍCIO</button>
+ </div>
+ <section class="section container" id="planos">
  <div class="heading">
   <small>ESCOLHA SUA EXPERIÊNCIA</small>
   <h2>NOSSOS <span>PLANOS</span></h2>
@@ -349,6 +368,7 @@ footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#
   <p>Peça seu teste gratuito de 6 horas e conheça a ULTRA PLAY.</p>
   <a class="btn" href="https://wa.me/5511915145364?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20o%20teste%20gr%C3%A1tis%20de%20seis%20horas.%20Como%20funciona%3F">QUERO MEU TESTE GRÁTIS</a>
  </div>
+</section>
 </section>
 
 <section class="section container">
@@ -406,6 +426,54 @@ footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#
   <p class="auth-message" id="message" aria-live="polite"></p>
  </section>
 </div>
+
+
+<script>
+(() => {
+ const page = document.getElementById("plansPage");
+ const backButton = document.getElementById("backHome");
+ if (!page || !backButton) return;
+
+ function openPlans(targetId) {
+  document.body.classList.add("plans-open");
+  history.pushState({ plansOpen: true }, "", "#planos");
+  window.scrollTo(0, 0);
+  if (targetId) {
+   requestAnimationFrame(() => {
+    const target = document.getElementById(targetId);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+   });
+  }
+ }
+
+ function closePlans() {
+  document.body.classList.remove("plans-open");
+  history.pushState({}, "", "#inicio");
+  window.scrollTo(0, 0);
+ }
+
+ document.querySelectorAll("[data-open-plans]").forEach(link => {
+  link.addEventListener("click", event => {
+   event.preventDefault();
+   openPlans(link.dataset.target || "");
+  });
+ });
+
+ backButton.addEventListener("click", closePlans);
+
+ window.addEventListener("popstate", () => {
+  if (location.hash === "#planos" || location.hash === "#teste") {
+   document.body.classList.add("plans-open");
+  } else {
+   document.body.classList.remove("plans-open");
+  }
+ });
+
+ if (location.hash === "#planos" || location.hash === "#teste") {
+  document.body.classList.add("plans-open");
+ }
+})();
+</script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
