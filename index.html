@@ -259,6 +259,29 @@ body.plans-open .wa{display:none}
  .plans-back-wrap{padding-bottom:4px}
 }
 
+
+/* GUIA DE INTERNET ULTRA PLAY — conteúdo recriado em HTML, sem imagem externa */
+.internet-guide{position:relative;isolation:isolate;margin:12px auto 0;padding:64px 0 72px;overflow:hidden}
+.internet-guide:before{content:"";position:absolute;inset:12% 8%;z-index:-1;background:radial-gradient(ellipse,#e5090922,transparent 68%);filter:blur(18px)}
+.internet-shell{position:relative;padding:34px clamp(16px,4vw,42px);border:1px solid #ff252588;border-radius:22px;background:linear-gradient(145deg,#160606f5,#080808f5 58%,#190505f5);box-shadow:0 0 18px #ff171733,inset 0 0 28px #ff171710}
+.internet-shell:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(125deg,#ff3030,#4a1010 35%,#ff1717 70%,#5a1515);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.internet-kicker{display:inline-block;color:#ff5555;font-size:11px;font-weight:900;letter-spacing:4px;text-shadow:0 0 12px #ff1717;margin-bottom:12px}
+.internet-title{text-align:center;font-size:clamp(27px,5vw,43px);line-height:1.12;text-transform:uppercase;text-shadow:0 0 18px #ff171744}
+.internet-title span{color:#ff2929;text-shadow:0 0 9px #ff1717,0 0 25px #ff171788}
+.internet-intro{text-align:center;max-width:760px;margin:15px auto 30px;color:#d4c4c4;line-height:1.7;font-size:15px}
+.internet-table-wrap{overflow-x:auto;border:1px solid #ff303055;border-radius:13px;box-shadow:0 0 22px #ff171722}
+.internet-table{width:100%;border-collapse:collapse;min-width:540px;background:#0c0909}
+.internet-table th{padding:17px 15px;text-align:left;background:linear-gradient(100deg,#6e0909,#270707);color:#fff;font-size:13px;letter-spacing:.5px}
+.internet-table td{padding:17px 15px;border-top:1px solid #ffffff12;color:#d8cccc;font-size:14px}
+.internet-table tbody tr:nth-child(2){background:#160b0b}
+.internet-table tbody tr:hover{background:#301010;box-shadow:inset 3px 0 #ff2727}
+.internet-table td:first-child{font-weight:800;color:#fff}
+.internet-speed{color:#ff6262!important;font-weight:900;text-shadow:0 0 10px #ff171755;white-space:nowrap}
+.internet-tip{margin-top:20px;padding:16px 18px;border:1px solid #ff333366;border-radius:11px;background:linear-gradient(100deg,#30090988,#100707);color:#e8dddd;line-height:1.6;font-size:13px}
+.internet-tip strong{color:#ff5555;text-shadow:0 0 10px #ff1717}
+.internet-note{text-align:center;margin-top:15px;color:#a99797;font-size:11px;line-height:1.6}
+@media(max-width:600px){.internet-guide{padding:42px 0 48px}.internet-shell{padding:27px 13px;border-radius:16px}.internet-intro{font-size:13px}.internet-table th,.internet-table td{padding:14px 12px}}
+
 </style>
 </head>
 
@@ -293,6 +316,26 @@ body.plans-open .wa{display:none}
   <div class="tag">ENTRETENIMENTO PREMIUM</div>
   <h1><span class="white">ULTRA</span><br><span class="red">PLAY</span></h1>
   <p>Seu entretenimento em um só lugar! Filmes, séries, canais ao vivo, esportes e muito mais para aproveitar.</p>
+ </div>
+</section>
+
+<section class="internet-guide container" aria-labelledby="internetTitle">
+ <div class="internet-shell">
+  <div style="text-align:center"><span class="internet-kicker">ULTRA PLAY • DICA DE CONEXÃO</span></div>
+  <h2 class="internet-title" id="internetTitle">QUANTO DE <span>INTERNET</span><br>A SUA CASA PRECISA?</h2>
+  <p class="internet-intro">Conte quantas telas vão assistir ao mesmo tempo e em que qualidade. Some uma folga de aproximadamente 30% para o restante da casa continuar navegando.</p>
+  <div class="internet-table-wrap">
+   <table class="internet-table">
+    <thead><tr><th>USO</th><th>1 TELA</th><th>2 TELAS</th><th>DICA</th></tr></thead>
+    <tbody>
+     <tr><td>HD (720p)</td><td class="internet-speed">10–15 Mbps</td><td class="internet-speed">25 Mbps</td><td>Roda bem no Wi-Fi</td></tr>
+     <tr><td>Full HD (1080p)</td><td class="internet-speed">20–25 Mbps</td><td class="internet-speed">50 Mbps</td><td>O padrão da maioria das casas</td></tr>
+     <tr><td>4K (2160p)</td><td class="internet-speed">25–35 Mbps</td><td class="internet-speed">70 Mbps</td><td>Ligue a TV no cabo de rede</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div class="internet-tip"><strong>⚡ DICA ULTRA PLAY:</strong> para uma transmissão mais estável, prefira conectar a TV ao roteador por cabo de rede. Se usar Wi-Fi, mantenha o aparelho próximo ao roteador e considere a velocidade usada pelos outros dispositivos da casa.</div>
+  <p class="internet-note">As velocidades são referências de conexão para reprodução. O desempenho também depende da estabilidade da rede, do roteador e do uso simultâneo da internet.</p>
  </div>
 </section>
 
