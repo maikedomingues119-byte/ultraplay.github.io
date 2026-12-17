@@ -288,6 +288,10 @@ footer:before{content:"Boas festas e um feliz Ano Novo! ✨";display:block;font:
 .hero-menu .upd-link{position:relative}
 .upd-dot{display:none;position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#ffd45a;border:2px solid #160505;box-shadow:0 0 10px #ffd45a;animation:updPulse 1.4s infinite}
 .upd-dot.show{display:block}
+.notif-btn{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;padding:0;font-size:18px;line-height:1;border:1px solid #ff333366;border-radius:50%;background:#160505aa;color:white;cursor:pointer;opacity:.65;transition:.2s}
+.notif-btn:hover{opacity:1;border-color:var(--gold);box-shadow:0 0 12px #ffd45a44}
+.notif-btn.on{opacity:1;border-color:#4ee08f;background:#0d2a1acc;box-shadow:0 0 12px #4ee08f55}
+.nav .account-area{margin-left:12px}
 @keyframes updPulse{50%{transform:scale(1.35)}}
 .updates-page{display:none;min-height:calc(100vh - 75px);padding:26px 0 40px}
 body.updates-open .updates-page{display:block}
@@ -383,6 +387,7 @@ body.updates-open .updates-page{padding-bottom:0}
 <header>
  <div class="container nav">
   <a href="#inicio" class="logo">ULTRA <span>PLAY</span></a>
+  <button type="button" class="notif-btn" title="Ligar notificações" aria-label="Ligar notificações">🔔</button>
   <div id="accountArea" class="account-area">
    <button class="login-trigger" id="openLogin" type="button">ENTRAR</button>
   </div>
@@ -694,7 +699,8 @@ body.updates-open .updates-page{padding-bottom:0}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getMessaging, getToken, deleteToken, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js";
 
 import {
  getAuth,
@@ -959,7 +965,113 @@ function updDayLabel(date) {
  return date.toLocaleDateString("pt-BR", {day:"2-digit", month:"long", year:"numeric"}).toUpperCase();
 }
 
+// ===== NOTIFICAÇÕES PUSH (Firebase Cloud Messaging) =====
+// Cole aqui a chave VAPID: Firebase > Configurações do projeto > Cloud Messaging > Certificados push da Web
+const VAPID_KEY = "COLE_AQUI_A_CHAVE_VAPID";
+const NOTIF_KEY = "ultraplay_notif_on";
+const TOKEN_KEY = "ultraplay_push_token";
+const notifButtons = document.querySelectorAll(".notif-btn");
+const notifSupported = "Notification" in window;
+let notifReg = null;
+let fcmActive = false;
+if (notifSupported && "serviceWorker" in navigator) {
+ navigator.serviceWorker.register("sw.js").then(r => { notifReg = r; }).catch(() => {});
+}
+function notifEnabled() {
+ let flag = false;
+ try { flag = localStorage.getItem(NOTIF_KEY) === "1"; } catch (e) {}
+ return notifSupported && Notification.permission === "granted" && flag;
+}
+function notifRefresh() {
+ const on = notifEnabled();
+ notifButtons.forEach(b => {
+  b.classList.toggle("on", on);
+  const label = on ? "Desligar notificações" : "Ligar notificações";
+  b.title = label; b.setAttribute("aria-label", label);
+ });
+}
+async function notifShow(title, body) {
+ const opts = { body, tag: "ultraplay-update", renotify: true, data: { url: location.href } };
+ try {
+  const reg = notifReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
+  if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; }
+ } catch (e) {}
+ try { const n = new Notification(title, opts); n.onclick = () => { window.focus(); n.close(); }; return; } catch (e) {}
+ notifToast(body);
+}
+// Aviso dentro da própria página (quando o navegador não deixa criar a notificação do sistema)
+let notifToastTimer = null;
+function notifToast(body) {
+ const box = document.getElementById("upNotification"), txt = document.getElementById("upNotificationText"), ic = document.getElementById("upNotificationIcon");
+ if (!box || !txt) return;
+ txt.textContent = body; if (ic) ic.textContent = "👑";
+ document.body.classList.remove("updates-open-toast");
+ box.style.display = "flex"; box.classList.add("show");
+ clearTimeout(notifToastTimer);
+ notifToastTimer = setTimeout(() => box.classList.remove("show"), 6500);
+}
+// Inscreve este aparelho para receber push mesmo com o site fechado
+async function notifRegisterPush() {
+ if (VAPID_KEY.startsWith("COLE_AQUI") || !("serviceWorker" in navigator)) return false;
+ try {
+  if (!(await isSupported())) return false;
+  const reg = await navigator.serviceWorker.register("sw.js");
+  await navigator.serviceWorker.ready;
+  const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+  if (!token) return false;
+  await setDoc(doc(db, "pushTokens", token), { createdAt: serverTimestamp(), agent: navigator.userAgent.slice(0, 150) });
+  try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+  fcmActive = true;
+  return true;
+ } catch (e) { console.error("push", e); fcmActive = false; return false; }
+}
+async function notifUnregisterPush() {
+ let token = "";
+ try { token = localStorage.getItem(TOKEN_KEY) || ""; localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+ fcmActive = false;
+ if (!token) return;
+ try { await deleteDoc(doc(db, "pushTokens", token)); } catch (e) { console.error(e); }
+ try { await deleteToken(getMessaging(app)); } catch (e) {}
+}
+async function notifToggle() {
+ if (!notifSupported) { alert("Este navegador não suporta notificações. No iPhone, adicione o site à Tela de Início e abra por lá."); return; }
+ if (notifEnabled()) {
+  try { localStorage.setItem(NOTIF_KEY, "0"); } catch (e) {}
+  await notifUnregisterPush();
+  notifRefresh();
+  return;
+ }
+ let perm = Notification.permission;
+ if (perm === "default") perm = await Notification.requestPermission();
+ if (perm !== "granted") {
+  alert("As notificações estão bloqueadas. Libere nas configurações do navegador (ícone de cadeado ao lado do endereço) e tente de novo.");
+  return;
+ }
+ try { localStorage.setItem(NOTIF_KEY, "1"); } catch (e) {}
+ await notifRegisterPush();
+ notifRefresh();
+ notifShow("👑 ULTRA PLAY", "Notificações ativadas! Você será avisado a cada nova atualização.");
+}
+notifButtons.forEach(b => b.addEventListener("click", notifToggle));
+notifRefresh();
+if (notifEnabled()) {
+ let saved = "";
+ try { saved = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) {}
+ if (saved) fcmActive = true; else notifRegisterPush();
+}
+
+// Plano B: se o push do servidor não estiver ativo, avisa enquanto o site estiver aberto
+function notifNewUpdates(snapshot) {
+ if (fcmActive || !updLoaded || !notifEnabled()) return;
+ snapshot.docChanges().forEach(change => {
+  if (change.type !== "added" || change.doc.metadata.hasPendingWrites || updIsAdmin) return;
+  const data = change.doc.data();
+  notifShow("👑 ULTRA PLAY • Nova atualização", data.text ? data.text.slice(0, 140) : "📷 Nova imagem publicada");
+ });
+}
+
 function renderUpdates(snapshot) {
+ notifNewUpdates(snapshot);
  const stick = !updLoaded || (updFeed.scrollHeight - updFeed.scrollTop - updFeed.clientHeight < 140);
  updFeed.replaceChildren();
  if (snapshot.empty) {
