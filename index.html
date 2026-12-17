@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#080303">
 <title>ULTRA PLAY | Premium</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#ff1717;--gold:#ffd45a;--bg:#080303}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -28,62 +29,7 @@ header{position:sticky;top:0;z-index:10;background:#090303ed;border-bottom:1px s
 .hero{min-height:570px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;padding:75px 15px;overflow:hidden}
 .hero:before{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:#ff000025;filter:blur(90px);animation:pulse 4s infinite alternate}
 @keyframes pulse{to{transform:scale(1.3);opacity:.5}}
-.hero-
-rules_version = '2';
-
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    match /reviews/{reviewId} {
-
-      // Qualquer visitante pode visualizar as avaliações.
-      allow read: if true;
-
-      // Cada usuário autenticado só pode criar ou atualizar
-      // a própria avaliação.
-      allow create, update: if request.auth != null
-        && request.auth.uid == reviewId
-
-        // Aceita somente estes campos.
-        && request.resource.data.keys().hasOnly([
-          'name',
-          'rating',
-          'comment',
-          'updatedAt'
-        ])
-
-        && request.resource.data.keys().hasAll([
-          'name',
-          'rating',
-          'comment',
-          'updatedAt'
-        ])
-
-        // Validação dos dados.
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 60
-
-        && request.resource.data.rating is int
-        && request.resource.data.rating >= 1
-        && request.resource.data.rating <= 5
-
-        && request.resource.data.comment is string
-        && request.resource.data.comment.size() > 0
-        && request.resource.data.comment.size() <= 600
-
-        && request.resource.data.updatedAt is timestamp;
-
-      // Não permite apagar avaliações pelo site.
-      allow delete: if false;
-    }
-
-    // Bloqueia acesso às demais coleções.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-{position:relative;z-index:1}
+.hero-content{position:relative;z-index:1}
 .tag{display:inline-block;border:1px solid #ff3333;padding:10px 18px;border-radius:30px;color:#ff7777;font-size:11px;letter-spacing:3px;font-weight:bold}
 .hero h1{font-size:clamp(65px,12vw,125px);line-height:.86;font-weight:1000;font-style:italic;letter-spacing:-7px;margin:30px 0}
 .hero h1 .white{color:white;text-shadow:0 0 20px #fff8}
@@ -186,107 +132,42 @@ footer{text-align:center;padding:28px;color:#887777;font-size:12px}
 }
 
 /* ===== EDIÇÃO ESPECIAL DE NATAL ULTRA PLAY ===== */
-.hero{
- min-height:680px;
- isolation:isolate;
- background:
-  radial-gradient(ellipse at 50% 18%,rgba(255,220,130,.20),transparent 27%),
-  linear-gradient(180deg,rgba(3,18,13,.35),rgba(4,5,8,.82) 72%,#080303);
- border-bottom:1px solid rgba(255,210,100,.35);
-}
-.hero:after{
- content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
- background:
-  linear-gradient(90deg,rgba(0,0,0,.62),transparent 28%,transparent 72%,rgba(0,0,0,.62)),
-  radial-gradient(ellipse at 50% 100%,rgba(16,75,48,.38),transparent 58%);
-}
-.hero-content{z-index:4;max-width:900px}
-.hero-menu a{border-color:#e6bd5c88;background:rgba(5,24,17,.82);color:#fff2cf}
+.hero{min-height:760px;isolation:isolate;padding:80px 15px 190px;background:radial-gradient(ellipse at 50% 30%,#5a1018aa,transparent 55%),linear-gradient(180deg,#04101f,#0b1c33 55%,#16324a);border-bottom:1px solid #ffd45a66}
+.hero:before{display:none}
+.hero-content{position:relative;z-index:4;max-width:900px}
+.hero-menu a{border-color:#e6bd5c99;border-radius:30px;background:#07140fdd;color:#fff2cf}
 .hero-menu a:hover{color:#ffe39a;border-color:#ffe39a;box-shadow:0 0 18px #ffcf5a88}
-.tag{
- color:#ffe8a6;border-color:#e8bd58;background:linear-gradient(90deg,#5b1111cc,#143b28cc);
- box-shadow:0 0 24px #d7a63a44;letter-spacing:3px
-}
-.hero h1 .red{
- color:#ff3434;
- text-shadow:0 0 12px #ff2222,0 0 35px #ff1717,3px 4px 0 #681010;
-}
-.hero h1 .white{text-shadow:0 0 20px #fff,0 0 48px #d8e8ff}
-.hero p{
- color:#fff1d5;text-shadow:0 2px 8px #000;
-}
-.hero .btn{
- background:linear-gradient(115deg,#b20e19,#e52b25 48%,#9a6717);
- border:1px solid #ffe19a;color:#fff;
- box-shadow:0 0 18px #e7b64b88,0 0 42px #c91d1d55;
-}
-.hero .btn:hover{box-shadow:0 0 30px #ffd56b,0 0 55px #e31c2b}
+.hero .tag{color:#ffe39a;border-color:#e6bd5c;background:#4b0808aa}
+.hero h1{margin:8px 0 22px}
+.hero h1 .white{text-shadow:0 4px 0 #9fc4e0,0 0 30px #d8efff99}
+.hero h1 .red{text-shadow:0 4px 0 #7a0000,0 0 35px #ff1717aa}
+.hero p{color:#f4ece4;text-shadow:0 2px 8px #000}
+.merry{font:700 clamp(38px,8vw,62px) 'Mountains of Christmas',cursive;color:#ffdc82;margin-top:26px;text-shadow:0 0 18px #ffb52e99}
+.hat{position:relative;display:inline-block}
+.hat svg{position:absolute;width:.62em;left:-.2em;top:-.22em;transform:rotate(-18deg)}
 .christmas-scene{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.moon-glow{
- position:absolute;width:210px;height:210px;right:17%;top:13%;border-radius:50%;
- background:radial-gradient(circle,#fff5cf 0 5%,#ffe8a4 8%,rgba(255,220,130,.25) 38%,transparent 70%);
- filter:blur(2px);opacity:.8
+.christmas-scene svg{display:block}
+#snow{position:absolute;inset:0;width:100%;height:100%}
+.lights{position:absolute;top:0;left:0;width:100%;height:60px}
+.lights circle{animation:blink 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px currentColor);fill:currentColor}
+@keyframes blink{to{opacity:.35}}
+.moon{position:absolute;right:9%;top:11%;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffdf0,#f3dfa4);box-shadow:0 0 50px 14px #ffe9a855}
+.sleigh{position:absolute;top:10%;left:0;width:190px;animation:fly 18s linear infinite}
+@keyframes fly{0%{transform:translate(-220px,30px)}50%{transform:translate(50vw,-20px)}100%{transform:translate(110vw,20px)}}
+.tree{position:absolute;bottom:35px;width:210px;z-index:2}
+.tree-left{left:1%}.tree-right{right:1%}
+.tree circle{animation:blink 1.4s ease-in-out infinite alternate}
+.ground{position:absolute;left:0;bottom:-1px;width:100%;height:110px}
+.gifts{position:absolute;bottom:24px;width:130px;z-index:3}
+.gifts-left{left:14%}.gifts-right{right:14%}
+@media(max-width:750px){
+.hero{min-height:720px;padding-top:100px;padding-bottom:210px}
+.tree{width:125px}.tree-left{left:-22px}.tree-right{right:-22px}
+.gifts{width:100px}.gifts-left{left:20%}.gifts-right{right:20%}
+.moon{width:40px;height:40px;right:6%;top:48px}
+.sleigh{top:5%;width:130px}
 }
-.moon-glow:after{content:"";position:absolute;inset:35px;border-radius:50%;box-shadow:0 0 65px 28px #ffe8a455}
-.tree{
- position:absolute;bottom:28px;width:190px;height:360px;
- background:linear-gradient(145deg,#1c7047,#073321 65%,#041b14);
- clip-path:polygon(50% 0,62% 19%,57% 19%,76% 42%,66% 40%,94% 69%,63% 65%,80% 88%,20% 88%,37% 65%,6% 69%,34% 40%,24% 42%,43% 19%,38% 19%);
- filter:drop-shadow(0 0 16px #1b8a55aa);
-}
-.tree:before{
- content:"";position:absolute;inset:12% 20%;
- background:repeating-linear-gradient(155deg,transparent 0 28px,#d8b45c 29px 31px,transparent 32px 47px);
- opacity:.85
-}
-.tree:after{
- content:"";position:absolute;inset:20% 25%;
- background:
- radial-gradient(circle at 20% 18%,#ffdf70 0 4px,transparent 5px),
- radial-gradient(circle at 70% 30%,#e92c36 0 5px,transparent 6px),
- radial-gradient(circle at 40% 48%,#ffe28a 0 4px,transparent 5px),
- radial-gradient(circle at 78% 66%,#e92c36 0 5px,transparent 6px),
- radial-gradient(circle at 25% 78%,#ffe28a 0 4px,transparent 5px);
-}
-.tree span{position:absolute;top:-17px;left:calc(50% - 15px);font-size:34px;color:#ffe58b;text-shadow:0 0 18px #ffdf75}
-.tree-left{left:-25px;transform:scale(.92);transform-origin:bottom left}
-.tree-right{right:-25px;transform:scale(.78);transform-origin:bottom right}
-.ground-snow{
- position:absolute;bottom:-75px;left:-5%;width:110%;height:130px;border-radius:50%;
- background:linear-gradient(#eff8ff,#b8d2dc 60%,#6d9291);
- box-shadow:0 -8px 35px #d9f3ff55
-}
-.christmas-lights{
- position:absolute;z-index:5;top:0;left:-2%;width:104%;height:52px;
- border-top:3px solid #253b2d;border-radius:0 0 50% 50%;
-}
-.christmas-lights:before{
- content:"";position:absolute;left:0;right:0;top:-3px;height:38px;
- border-bottom:2px solid #314d38;border-radius:0 0 50% 50%
-}
-.christmas-lights i{
- position:relative;display:inline-block;width:13px;height:18px;margin:0 2.65%;
- border-radius:45% 45% 50% 50%;top:20px;background:#ffdf72;
- box-shadow:0 0 10px 4px #ffdf7288;animation:bulbGlow 1.8s infinite alternate
-}
-.christmas-lights i:nth-child(3n){background:#ff3547;box-shadow:0 0 12px 4px #ff354788;animation-delay:.5s}
-.christmas-lights i:nth-child(3n + 1){background:#69e6a0;box-shadow:0 0 12px 4px #69e6a088;animation-delay:1s}
-@keyframes bulbGlow{from{filter:brightness(.72);transform:scale(.88)}to{filter:brightness(1.35);transform:scale(1.08)}}
-.snow{
- position:absolute;inset:-100% 0 0;opacity:.65;
- background-image:
-  radial-gradient(3px 3px at 20px 30px,#fff 98%,transparent),
-  radial-gradient(2px 2px at 80px 120px,#fff 98%,transparent),
-  radial-gradient(2px 2px at 150px 70px,#dff5ff 98%,transparent),
-  radial-gradient(3px 3px at 220px 180px,#fff 98%,transparent);
- background-size:260px 220px;animation:snowFall 18s linear infinite
-}
-.snow-two{opacity:.4;background-size:190px 170px;animation-duration:25s;animation-delay:-8s;filter:blur(1px)}
-.snow-three{opacity:.22;background-size:330px 280px;animation-duration:32s;animation-delay:-14s}
-@keyframes snowFall{to{transform:translateY(100%)}}
-.sleigh{position:absolute;top:16%;left:-190px;font-size:35px;opacity:.7;filter:drop-shadow(0 0 10px #ffe6a2);animation:sleighRide 24s linear infinite}
-.sleigh span{font-size:23px}
-@keyframes sleighRide{0%{transform:translateX(0) translateY(0)}45%{transform:translateX(65vw) translateY(-22px)}100%{transform:translateX(125vw) translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.sleigh{display:none}.lights circle,.tree circle{animation:none}}
 .section .heading small{color:#f2c65f}
 .feature,.poster,.plan,.trial,.contact{border-color:#b98b3d66}
 .feature{background:linear-gradient(145deg,#153b2a,#0b1712 65%,#27080a)}
@@ -296,17 +177,6 @@ footer{text-align:center;padding:28px;color:#887777;font-size:12px}
 .trial{background:linear-gradient(120deg,#17462e,#4b0808 72%,#170303);border-color:#e8bd58}
 .contact{background:radial-gradient(ellipse,#16472e,#100303 78%);border-color:#b98b3d88}
 footer{border-top:1px solid #b98b3d55;background:linear-gradient(90deg,#07140e,#170606,#07140e)}
-@media(max-width:750px){
- .hero{min-height:620px;padding-top:90px}
- .tree{width:120px;height:245px;opacity:.7}
- .tree-left{left:-30px}.tree-right{right:-30px}
- .moon-glow{right:7%;top:16%;width:140px;height:140px}
- .sleigh{top:12%;font-size:25px}
- .christmas-lights i{margin-left:2.1%;margin-right:2.1%;width:10px;height:14px}
-}
-@media(prefers-reduced-motion:reduce){
- .snow,.sleigh,.christmas-lights i{animation:none!important}
-}
 
 
 /* PÁGINA EXCLUSIVA DE PLANOS */
@@ -394,6 +264,26 @@ body.reviews-open .wa{display:none}
 .up-notification-copy small{display:block;margin-top:4px;color:#bca6a6;font-size:10px;letter-spacing:.6px}
 @media(max-width:480px){.up-notification{top:calc(12px + env(safe-area-inset-top,0px));width:calc(100vw - 24px);margin-left:calc((100vw - 24px)/-2)}}
 
+
+/* ===== NATAL NA PÁGINA INTEIRA ===== */
+body:before{background:radial-gradient(ellipse at 50% 5%,#6b1018,transparent 55%),linear-gradient(160deg,#04101f,#0a2418 45%,#240709)}
+body:after{opacity:.45;background-image:radial-gradient(2px 2px at 30px 40px,#fff 98%,transparent),radial-gradient(3px 3px at 150px 110px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 90px 190px,#fff 98%,transparent);background-size:220px 230px;animation:neve 14s linear infinite}
+@keyframes neve{to{background-position:0 230px}}
+main .heading h2:before,main .internet-title:before{content:"🎄 🎅 🎁";display:block;font-size:26px;margin-bottom:8px;text-shadow:none}
+main .heading h2,main .internet-title,.contact h2{font-family:'Mountains of Christmas',cursive;color:#fff4d6}
+main .heading h2 span,.internet-title span{color:#ff4a4a}
+.feature,.poster,.plan,.internet-shell,.contact,.trial{border:2px solid #e8bd58aa}
+.feature,.internet-shell,.contact{position:relative}
+.feature:before,.contact:before,.poster:after{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H200V10q-10 14-22 4t-25 2q-10 18-22 2t-28 0q-12 14-25 1t-27 3q-10 14-22-1T0 14z'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;pointer-events:none;z-index:2}
+.poster:after{height:30px}
+.poster div:after{content:"🎁 Especial de Natal";display:inline-block;margin-top:8px;padding:4px 9px;border-radius:20px;background:#b3121b;border:1px solid #ffd45a;color:#fff;font-size:9px;font-weight:bold}
+.catalog .poster:nth-child(odd){box-shadow:0 0 18px #ff354766}
+.catalog .poster:nth-child(even){box-shadow:0 0 18px #4ee08f55}
+.internet-shell{background:linear-gradient(145deg,#12301f,#090b0b 55%,#25080a)}
+.internet-table th{background:linear-gradient(100deg,#9b1119,#17462e)}
+.contact:after{content:"🎄 ⛄ 🎄";display:block;font-size:34px;margin-top:22px}
+footer:before{content:"Boas festas e um feliz Ano Novo! ✨";display:block;font:700 22px 'Mountains of Christmas',cursive;color:#ffdc82;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
 </style>
 </head>
 
@@ -410,14 +300,14 @@ body.reviews-open .wa{display:none}
 <main>
 <section class="hero" id="inicio">
  <div class="christmas-scene" aria-hidden="true">
-  <div class="christmas-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="snow snow-one"></div><div class="snow snow-two"></div><div class="snow snow-three"></div>
-  <div class="moon-glow"></div>
-  <div class="tree tree-left"><span>✦</span></div>
-  <div class="tree tree-right"><span>✦</span></div>
-  <div class="gift gift-left"></div><div class="gift gift-right"></div>
-  <div class="sleigh">🛷 <span>🦌 🦌</span></div>
-  <div class="ground-snow"></div>
+  <canvas id="snow"></canvas>
+  <div class="moon"></div>
+  <svg class="sleigh" viewBox="0 0 220 60" fill="#fff0bd"><path d="M5 20q10 28 45 22l8-20q-22 12-34-6z"></path><circle cx="42" cy="14" r="9" fill="#e0262e"></circle><path d="M2 50h58q10 0 10-10" stroke="#fff0bd" stroke-width="3" fill="none"></path><path d="M58 28 200 24" stroke="#d9a32b" stroke-width="2"></path><g id="deer"><path d="M95 30q18-8 32 0l8-14 10 4-8 6-4 14 10 14h-4l-12-11h-18l-12 12h-4l8-15z"></path><path d="m137 16-4-12m6 11 8-11" stroke="#fff0bd" stroke-width="2"></path></g><use href="#deer" x="65"></use><circle cx="211" cy="21" r="3" fill="#ff2a2a"></circle></svg>
+  <svg class="lights"></svg>
+  <svg class="tree tree-left" viewBox="0 0 200 300"><rect x="88" y="260" width="24" height="35" fill="#4a2a14"></rect><g fill="#14593a"><path d="M100 30 150 110H50z"></path><path d="M100 75 170 185H30z" fill="#104c31"></path><path d="M100 130 192 270H8z"></path></g><g fill="none" stroke="#ffd45a" stroke-width="3" opacity=".8"><path d="M68 98q35 18 67-4M48 170q55 30 108-8M28 250q75 35 148-15"></path></g><g fill="#ff3547"><circle cx="85" cy="78" r="7"></circle><circle cx="125" cy="150" r="8"></circle><circle cx="65" cy="230" r="9"></circle><circle cx="150" cy="240" r="8"></circle></g><g fill="#ffe58b"><circle cx="118" cy="95" r="5"></circle><circle cx="72" cy="160" r="6"></circle><circle cx="112" cy="215" r="6"></circle><circle cx="40" cy="258" r="5"></circle></g><path d="m100 2 8 20 21 1-16 14 6 21-19-12-19 12 6-21-16-14 21-1z" fill="#ffd45a"></path></svg><svg class="tree tree-right" viewBox="0 0 200 300"><rect x="88" y="260" width="24" height="35" fill="#4a2a14"></rect><g fill="#14593a"><path d="M100 30 150 110H50z"></path><path d="M100 75 170 185H30z" fill="#104c31"></path><path d="M100 130 192 270H8z"></path></g><g fill="none" stroke="#ffd45a" stroke-width="3" opacity=".8"><path d="M68 98q35 18 67-4M48 170q55 30 108-8M28 250q75 35 148-15"></path></g><g fill="#ff3547"><circle cx="85" cy="78" r="7"></circle><circle cx="125" cy="150" r="8"></circle><circle cx="65" cy="230" r="9"></circle><circle cx="150" cy="240" r="8"></circle></g><g fill="#ffe58b"><circle cx="118" cy="95" r="5"></circle><circle cx="72" cy="160" r="6"></circle><circle cx="112" cy="215" r="6"></circle><circle cx="40" cy="258" r="5"></circle></g><path d="m100 2 8 20 21 1-16 14 6 21-19-12-19 12 6-21-16-14 21-1z" fill="#ffd45a"></path></svg>
+  <svg class="ground" viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M0 50Q180 5 390 55T760 45T1000 35V110H0z" fill="#b9d3ea"></path><path d="M0 75Q250 40 500 78T1000 65V110H0z" fill="#f4f9ff"></path></svg>
+  <svg class="gifts gifts-left" viewBox="0 0 132 82"><rect x="5" y="35" width="48" height="45" rx="3" fill="#c5161d"></rect><rect x="25.0" y="35" width="8" height="45" fill="#ffd45a"></rect><path d="M29.0 35q-18-16-14-2zq18-16 14-2z" fill="#ffd45a" stroke="#ffd45a" stroke-width="4"></path><rect x="58" y="50" width="38" height="30" rx="3" fill="#17663f"></rect><rect x="73.0" y="50" width="8" height="30" fill="#fff"></rect><path d="M77.0 50q-18-16-14-2zq18-16 14-2z" fill="#fff" stroke="#fff" stroke-width="4"></path><rect x="100" y="42" width="28" height="38" rx="3" fill="#d9a32b"></rect><rect x="110.0" y="42" width="8" height="38" fill="#a00c14"></rect><path d="M114.0 42q-18-16-14-2zq18-16 14-2z" fill="#a00c14" stroke="#a00c14" stroke-width="4"></path></svg>
+  <svg class="gifts gifts-right" viewBox="0 0 132 82"><rect x="5" y="35" width="48" height="45" rx="3" fill="#c5161d"></rect><rect x="25.0" y="35" width="8" height="45" fill="#ffd45a"></rect><path d="M29.0 35q-18-16-14-2zq18-16 14-2z" fill="#ffd45a" stroke="#ffd45a" stroke-width="4"></path><rect x="58" y="50" width="38" height="30" rx="3" fill="#17663f"></rect><rect x="73.0" y="50" width="8" height="30" fill="#fff"></rect><path d="M77.0 50q-18-16-14-2zq18-16 14-2z" fill="#fff" stroke="#fff" stroke-width="4"></path><rect x="100" y="42" width="28" height="38" rx="3" fill="#d9a32b"></rect><rect x="110.0" y="42" width="8" height="38" fill="#a00c14"></rect><path d="M114.0 42q-18-16-14-2zq18-16 14-2z" fill="#a00c14" stroke="#a00c14" stroke-width="4"></path></svg>
  </div>
  <div class="hero-content">
   <nav class="hero-menu" aria-label="Menu principal">
@@ -427,7 +317,8 @@ body.reviews-open .wa{display:none}
    <a href="#teste" data-open-plans data-target="teste">TESTE GRÁTIS</a>
   </nav>
   <div class="tag">ENTRETENIMENTO PREMIUM</div>
-  <h1><span class="white">ULTRA</span><br><span class="red">PLAY</span></h1>
+  <div class="merry">Feliz Natal!</div>
+  <h1><span class="white" aria-label="ULTRA"><span class="hat">U<svg viewBox="0 0 60 48"><path d="M8 38Q14 2 36 6q18 6 20 28L44 20l4 18z" fill="#e0141c"></path><rect x="3" y="35" width="50" height="11" rx="5.5" fill="#fff"></rect><circle cx="54" cy="35" r="6" fill="#fff"></circle></svg></span>LTRA</span><br><span class="red">PLAY</span></h1>
   <p>Seu entretenimento em um só lugar! Filmes, séries, canais ao vivo, esportes e muito mais para aproveitar.</p>
  </div>
 </section>
@@ -1020,4 +911,35 @@ onAuthStateChanged(auth, user => {
 })();
 </script>
 
+<script>
+(() => {
+ const hero=document.getElementById('inicio'), c=document.getElementById('snow'), x=c.getContext('2d'), l=hero.querySelector('.lights');
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let flakes=[];
+ function size(){
+  const w=c.width=hero.clientWidth, h=c.height=hero.clientHeight;
+  if(!w) return;
+  flakes=Array.from({length:Math.min(160,w/6)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.5+.8,v:Math.random()*.8+.3}));
+  const n=Math.ceil(w/180), step=w/n, colors=['#ff3547','#ffd45a','#4ee08f','#5fc4ff'];
+  let path='', bulbs='';
+  for(let i=0;i<n;i++){
+   const a=i*step;
+   path+=`M${a} 4Q${a+step/2} 56 ${a+step} 4`;
+   [.2,.4,.6,.8].forEach((t,j)=>bulbs+=`<circle cx="${a+step*t}" cy="${4+104*t*(1-t)+7}" r="6" style="color:${colors[j]};animation-delay:${j*.3}s"></circle>`);
+  }
+  l.innerHTML=`<path d="${path}" fill="none" stroke="#1d6b42" stroke-width="3"></path>${bulbs}`;
+  draw();
+ }
+ function draw(){
+  x.clearRect(0,0,c.width,c.height); x.fillStyle='#ffffffcc';
+  for(const f of flakes){x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();}
+ }
+ function tick(){
+  for(const f of flakes){f.y+=f.v;f.x+=Math.sin(f.y/40)*.3;if(f.y>c.height)f.y=-4;}
+  draw(); requestAnimationFrame(tick);
+ }
+ new ResizeObserver(size).observe(hero);
+ if(!still) tick();
+})();
+</script>
 </body></html>
