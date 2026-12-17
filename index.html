@@ -980,7 +980,9 @@ if (notifSupported && "serviceWorker" in navigator) {
 function notifEnabled() {
  let flag = false;
  try { flag = localStorage.getItem(NOTIF_KEY) === "1"; } catch (e) {}
- return notifSupported && Notification.permission === "granted" && flag;
+ if (!flag) return false;
+ // Navegador sem suporte (ex.: navegador interno de app): liga o modo de avisos dentro da página
+ return notifSupported ? Notification.permission === "granted" : true;
 }
 function notifRefresh() {
  const on = notifEnabled();
@@ -1034,7 +1036,13 @@ async function notifUnregisterPush() {
  try { await deleteToken(getMessaging(app)); } catch (e) {}
 }
 async function notifToggle() {
- if (!notifSupported) { alert("Este navegador não suporta notificações. No iPhone, adicione o site à Tela de Início e abra por lá."); return; }
+ if (!notifSupported) {
+  let on = false;
+  try { on = localStorage.getItem(NOTIF_KEY) === "1"; localStorage.setItem(NOTIF_KEY, on ? "0" : "1"); } catch (e) {}
+  notifRefresh();
+  if (!on) notifToast("Avisos ligados! Para receber também com o site fechado, abra pelo Google Chrome.");
+  return;
+ }
  if (notifEnabled()) {
   try { localStorage.setItem(NOTIF_KEY, "0"); } catch (e) {}
   await notifUnregisterPush();
